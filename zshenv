@@ -1,3 +1,3 @@
 export DOTCADENCE="$HOME/dotcadence"
-export PATH=$PATH:/home/twonum/.local/bin:$DOTCADENCE/bin
+export PATH=$PATH:$HOME/.local/bin:$HOME/.cargo/bin:$DOTCADENCE/bin
 

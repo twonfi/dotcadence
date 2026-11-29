@@ -8,8 +8,9 @@ program = "/bin/zsh"
 args = ["-l"]
 
 [window]
-opacity = 0.75
-blur = true
+#opacity = 0.75
+opacity = 1
+#blur = true
 
 [window.padding]
 x = 5

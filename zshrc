@@ -5,7 +5,6 @@ function cadefetch {
      fastfetch --logo-type file --logo $($DOTCADENCE/cadefetch_pokemon_path)
 }
 cadefetch
-echo
 
 alias cf="cadefetch"
 alias gotodc="cd $DOTCADENCE"
@@ -13,6 +12,7 @@ alias stow="stow -t $HOME"
 alias plasma="dbus-run-session startplasma-wayland"
 alias sl="sl -e"
 alias emacs="emacs -nw"
+alias shl=start-hyprland
 
 setopt histignorealldups sharehistory
 
@@ -51,6 +51,24 @@ zstyle ':omz:update' mode disabled
 source $ZSH/oh-my-zsh.sh
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=247'
+
+typeset -A ZSH_HIGHLIGHT_STYLES
+
+# These are picked from a wallpaper by Guwel.art
+# (on my windows machine, have to find the link)
+ZSH_HIGHLIGHT_STYLES[command]='fg=#58c5fd,bold'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=#58c5fd,bold'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg=#58c5fd,bold,underline'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=#58c5fd,bold'
+ZSH_HIGHLIGHT_STYLES[function]='fg=#58c5fd,bold'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#ffc681,bold'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#f9888f,bold'
+ZSH_HIGHLIGHT_STYLES[path]='fg=white,underline'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#ffb873'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#ffb873'
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#d993d1'
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#d993d1'
+ZSH_HIGHLIGHT_STYLES[comment]='fg=246'
 
 # Debian packages
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
