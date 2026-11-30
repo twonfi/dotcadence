@@ -5,6 +5,7 @@ function cadefetch {
      fastfetch --logo-type file --logo $($DOTCADENCE/cadefetch_pokemon_path)
 }
 cadefetch
+echo # small Pokémon sprites need this
 
 alias cf="cadefetch"
 alias gotodc="cd $DOTCADENCE"
