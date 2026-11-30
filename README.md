@@ -2,6 +2,8 @@
 
 ![](screenshot/desktop.png)
 
+> Screenshot by Cadence, [wallpaper](https://www.peppercarrot.com/0_sources/0ther/wallpapers/hi-res/2021-12-15_Episode-36-The-temple-of-Ah_by-David-Revoy.jpg) © 2021 David Revoy, [CC BY 4.0 International](https://www.peppercarrot.com/en/about/index.html#license)
+
 This is a set of dotfiles and configs for Debian, KDE Plasma, Hyprland (minimal), Zsh, MPD, etc. It's by Cadence, so expect references to Pokémon, Pepper&Carrot, Rift of the NecroDancer, and pixel art.
 
 The directory structure is mostly flat, symlinked to `$DOTCADENCE/stow` for GNU Stow usage.
