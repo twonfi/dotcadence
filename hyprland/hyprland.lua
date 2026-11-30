@@ -51,6 +51,9 @@ This file is based on the Hyprland project default config:
 ]]
 -- SPDX-License-Identifier: GPL-3.0-only
 
+-- Do I use Hyprland? No. I never use this. I mostly use KDE Plasma.
+-- Is it fun to mess with? Yes.
+
 ------------------
 ---- MONITORS ----
 ------------------
