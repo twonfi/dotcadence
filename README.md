@@ -1,6 +1,6 @@
 # DotCadence
 
-![](screenshot/desktop.png)
+![](screenshot/plasmat.png)
 
 > Screenshot by Cadence, [wallpaper](https://www.peppercarrot.com/0_sources/0ther/wallpapers/hi-res/2021-12-15_Episode-36-The-temple-of-Ah_by-David-Revoy.jpg) © 2021 David Revoy, [CC BY 4.0 International](https://www.peppercarrot.com/en/about/index.html#license)
 
