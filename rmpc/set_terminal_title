@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+
+# these are em dashes, not hyphens!
+title="${TITLE:-$FILE}"
+if [ -n "$ARTIST" ]; then
+    title="$title — $ARTIST"
+fi
+if [ -n "$ALBUM" ] && [ "$ALBUM" != "$TITLE" ]; then
+    title="$title — $ALBUM"
+fi
+
+printf '\033]0;%s\007' "$title" >/dev/tty

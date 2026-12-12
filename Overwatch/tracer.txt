@@ -1,0 +1,4 @@
+This file is reserved in case I want to change CadenceNet's naming scheme.
+
+(Yes, I saw a cosplay at VGX!)
+

@@ -2,11 +2,11 @@
 #![enable(unwrap_newtypes)]
 #![enable(unwrap_variant_newtypes)]
 (
-    address: "127.0.0.1:6600",
+    address: "/run/user/1000/mpd/socket",
     password: None,
     theme: None,
     cache_dir: None,
-    on_song_change: None,
+    on_song_change: ["~/dotcadence/rmpc/set_terminal_title"],
     volume_step: 5,
     max_fps: 30,
     scrolloff: 0,

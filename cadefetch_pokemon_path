@@ -1,19 +1,27 @@
-#!/bin/bash
+#!/usr/bin/env sh
+# despite the name, this is not limited to Pokémon
 
-echo -n $DOTCADENCE/Pokémon/
+# this file doesn't output the pokemon!
+# you need to use the output and cat/feed it.
+
+echo -n $DOTCADENCE/
 
 case $(hostname -s) in
-    "armarouge")
-        echo Armarouge.txt
-	;;
-    "ceruledge")
-        echo Ceruledge.txt
-	;;
-    "charcadet")
-        echo Charcadet.txt
-	;;
-    *)
-        echo Ditto.txt
-	;;
-esac
+# there's a lot of static/altname mappings
 
+"armarouge")
+    echo Pokémon/Armarouge.txt
+    ;;
+
+"ceruledge")
+    echo Pokémon/Ceruledge.txt
+    ;;
+
+"charcadet")
+    echo Pokémon/Charcadet.txt
+    ;;
+
+*) # the default case is Ditto, who can transform into...anything, even Mew(two) (why?)
+    echo Pokémon/Ditto.txt
+    ;;
+esac

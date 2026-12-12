@@ -1,0 +1,3 @@
+DOTCADENCE="$HOME/dotcadence"
+PATH=$PATH:$HOME/.local/bin:$HOME/.cargo/bin:$DOTCADENCE/bin
+

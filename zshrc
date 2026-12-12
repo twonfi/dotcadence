@@ -13,7 +13,11 @@ alias stow="stow -t $HOME"
 alias plasma="dbus-run-session startplasma-wayland"
 alias sl="sl -e"
 alias emacs="emacs -nw"
+alias view="nvim -R"
 alias shl=start-hyprland
+alias mpc="mpc --host $XDG_RUNTIME_DIR/mpd/socket"
+
+alias kssh="kitten ssh"
 
 setopt histignorealldups sharehistory
 
@@ -21,6 +25,10 @@ bindkey -e
 
 autoload -Uz compinit
 compinit
+
+autoload -Uz add-zsh-hook
+
+WORDCHARS=${WORDCHARS//[\/_.-=]/}
 
 zstyle ':completion:*' auto-description 'specify: %d'
 zstyle ':completion:*' completer _expand _complete _correct _approximate
@@ -44,12 +52,14 @@ HISTFILE=~/.zsh_history
 HISTSIZE=1000000
 SAVEHIST=1000000
 
-# Oh My Zsh!
-export ZSH=$HOME/.oh-my-zsh
-ZSH_THEME=""
-plugins=(git)
-zstyle ':omz:update' mode disabled
-source $ZSH/oh-my-zsh.sh
+# GnuPG SSH agent
+# gpg-agent needs to be configured as well
+export GPG_TTY=$(tty)
+unset SSH_AGENT_PID
+if [ "${gnupg_SSH_AUTH_SOCK_by:-0}" -ne $$ ]; then
+  export SSH_AUTH_SOCK="$(gpgconf --list-dirs agent-ssh-socket)"
+fi
+gpgconf --launch gpg-agent
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=247'
 
@@ -74,6 +84,30 @@ ZSH_HIGHLIGHT_STYLES[comment]='fg=246'
 # Debian packages
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+source $DOTCADENCE/zsh/omz/functions.zsh
+
+# Auto-change terminal titles
+_precmd_title() {
+    print -Pn "\e]0;%n@%m:%~\a"
+}
+
+_preexec_title() {
+    print -Pn "\e]0;$1\a"
+}
+
+add-zsh-hook precmd _precmd_title
+add-zsh-hook preexec _preexec_title
+
+# Keybinds
+bindkey -s '^[l' ' ls\n'
+bindkey -s '^[f' ' cadefetch\n'
+bindkey -s '^[e' 'nvim '
+bindkey -s '^[E' 'sudoedit '
+bindkey -s '^[s' 'sudo '
+
+# Activate the user venv
+source $HOME/.cadence_venv/bin/activate
 
 eval "$(oh-my-posh init zsh --config $DOTCADENCE/cadence.omp.toml)"
 
