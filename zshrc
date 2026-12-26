@@ -7,21 +7,19 @@ function cadefetch {
 cadefetch
 echo # small Pokémon sprites need this
 
+alias l="ls -lA"
 alias cf="cadefetch"
 alias gotodc="cd $DOTCADENCE"
 alias stow="stow -t $HOME"
-alias plasma="dbus-run-session startplasma-wayland"
 alias sl="sl -e"
 alias emacs="emacs -nw"
 alias view="nvim -R"
-alias shl=start-hyprland
 alias mpc="mpc --host $XDG_RUNTIME_DIR/mpd/socket"
-
+alias plasma="dbus-run-session startplasma-wayland"
+alias shl="start-hyprland"
 alias kssh="kitten ssh"
 
 setopt histignorealldups sharehistory
-
-bindkey -e
 
 autoload -Uz compinit
 compinit
@@ -60,6 +58,7 @@ if [ "${gnupg_SSH_AUTH_SOCK_by:-0}" -ne $$ ]; then
   export SSH_AUTH_SOCK="$(gpgconf --list-dirs agent-ssh-socket)"
 fi
 gpgconf --launch gpg-agent
+echo UPDATESTARTUPTTY | gpg-connect-agent >/dev/null
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=247'
 
@@ -89,25 +88,31 @@ source $DOTCADENCE/zsh/omz/functions.zsh
 
 # Auto-change terminal titles
 _precmd_title() {
-    print -Pn "\e]0;%n@%m:%~\a"
+    local str="\e]0;%n@%m:%~\a"
+    print -Pn "\e[3 q${str//|/¦}"
 }
 
 _preexec_title() {
-    print -Pn "\e]0;$1\a"
+    local str="\e]0;$1\a"
+    print -Pn "${str//|/¦}"
 }
 
 add-zsh-hook precmd _precmd_title
 add-zsh-hook preexec _preexec_title
 
 # Keybinds
+bindkey -e
+
+bindkey "^[[1;5C" forward-word
+bindkey "^[[1;5D" backward-word
 bindkey -s '^[l' ' ls\n'
-bindkey -s '^[f' ' cadefetch\n'
+bindkey -s '^[f' 'cadefetch\n'
 bindkey -s '^[e' 'nvim '
 bindkey -s '^[E' 'sudoedit '
 bindkey -s '^[s' 'sudo '
 
 # Activate the user venv
-source $HOME/.cadence_venv/bin/activate
+alias dcvenv="source $HOME/.cadence_venv/bin/activate"
 
 eval "$(oh-my-posh init zsh --config $DOTCADENCE/cadence.omp.toml)"
 

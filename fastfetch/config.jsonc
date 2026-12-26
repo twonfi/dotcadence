@@ -105,7 +105,7 @@
         "type": "command",
         // Networked computer
         "key": "󰲝",
-        "text": "if tailscale status > /dev/null; then hostname; else echo offline; fi"
+        "text": "$DOTCADENCE/bin/cadenetstatus"
     },
     { // Music (Linux only)
         "type": "command",

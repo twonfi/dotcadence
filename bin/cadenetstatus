@@ -1,0 +1,15 @@
+#!/bin/sh
+
+if tailscale status >/dev/null; then
+    host=$(hostname)
+    printf "$host"
+
+    status=$(tailscale status --peers --json)
+    if (printf "$status" | jq -e '.ExitNodeStatus' >/dev/null); then
+        printf " -> $(printf "$status" | jq -r '.ExitNodeStatus.ID as $node_id | .Peer[] | select(.ID==$node_id) | .HostName')"
+    fi
+
+    echo
+else
+    echo offline
+fi

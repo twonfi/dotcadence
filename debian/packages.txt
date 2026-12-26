@@ -1,0 +1,9 @@
+aerc
+btop
+cava
+fastfetch
+kitty
+mpd
+mpdris2
+mpv
+

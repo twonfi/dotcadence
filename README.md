@@ -4,11 +4,30 @@
 
 > Screenshot by Cadence, [wallpaper](https://www.peppercarrot.com/0_sources/0ther/wallpapers/hi-res/2021-12-15_Episode-36-The-temple-of-Ah_by-David-Revoy.jpg) © 2021 David Revoy, [CC BY 4.0 International](https://www.peppercarrot.com/en/about/index.html#license)
 
-This is a set of dotfiles and configs for Debian, KDE Plasma, Hyprland (minimal), Zsh, MPD, etc. It's by Cadence, so expect references to Pokémon, Pepper&Carrot, Rift of the NecroDancer, and pixel art.
+This is a set of dotfiles and configs for Debian, KDE Plasma, Hyprland (minimal), Zsh, MPD, etc.
+
+It's by Cadence, so expect references to Pokémon, Rift of the NecroDancer, and pixel art.
 
 The directory structure is mostly flat, symlinked to `$DOTCADENCE/stow` for GNU Stow usage.
 
 You can adapt them; however, don't use them directly as so many things (most notably Pokémon, and the number of files with `pokemon` somewhere) are hardcoded. That said, you can try to fit this to your liking if you like my configs.
+
+## Usage
+### Debian systems
+DotCadence was written for Debian stable systems. It should also work great on Debian testing and sid systems, and (to a lesser degree) other Debian-based distros (like Ubuntu), although I mainly use Debian trixie.
+
+The package lists are in the `debian/` directory. Many packages are backported, although I need to check that. (Don't worry about backports on testing or sid.)
+
+### Other Linux distros
+You might need to find equivalent packages for other Linux systems, although I do try to get this working on Arch too.
+
+### Windows
+A subset of shell enhancements is available for Windows, namely in the `powershell/` directory and the `cadence.omp.toml` Oh My Posh file. (They also work on Linux. `cmd.exe` is not supported.)
+
+For the full Linux shell experience, you will need WSL (1 or 2).
+
+### macOS
+I don't own a Mac, so don't expect macOS support.
 
 ## Utils
 The `update_dotcadence` file is a naïve script. All it does is it runs `git pull` in the DotCadence directory.
@@ -25,10 +44,12 @@ My wallpaper selection changes frequently, but here are some of the best ones:
 ## What is CadenceNet? What's with the Pokémon references?
 It's my personal network and infrastructure, hosted on cadencenet.com.
 
-Most CadenceNet servers follow an arbitrary naming scheme, but new ones (after mid-2026) use Pokémon names:
+CadenceNet hostnames are named after Pokémon (filtered to `^[A-Za-z0-9]+$`, lowercased, like `ceruledge.cadencenet.com`). The reasons are:
 
 - Fun
 - Maps to IP addresses I can use the Pokédex to look up
+  - Yes, there is `a.twonum-servers.net` which hosts the CadenceNet DNS (and itself), but in case that fails (and I no longer have `internal.twonum-servers.net`), the Pokédex is everywhere.
+  - Just take the number (like `#0937`), divide it by 10 (`9.37`), then prepend `"10.100."`, so `10.100.9.37`.
 - Fastfetch logos
 - Creates relations with evolutions/forms (VM on armarouge: charcadet)
 - I don't know anyone else that names computers after Pokémon, so probably less conflicts
@@ -39,5 +60,5 @@ The files are generated using a program called krabby, which has a lot of Pokém
 krabby is not a dependency of DotCadence, as the files are stored in the `Pokémon/` directory.
 
 ## License
-See the `COPYING` file for licensing. There are also supplementary files to the main file (`COPYING.*`).
+See the `COPYING` file for licensing. There are also supplementary files to the main file (`COPYING.*`). These do not apply to original DotCadence files themselves, but only external resources as mentioned.
 
