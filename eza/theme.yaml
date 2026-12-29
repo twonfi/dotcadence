@@ -1,0 +1,59 @@
+# Theme for eza, a modern ls alternative.
+# Tested with the version of eza included with Debian.
+#
+#  Copyright (C) 2026 Cadence (twonum.org)
+#
+#  This file is part of DotCadence.
+#
+#  DotCadence is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU General Public License as published by
+#  the Free Software Foundation, either version 3 of the License, or
+#  (at your option) any later version.
+#
+#  DotCadence is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU General Public License for more details.
+#
+#  You should have received a copy of the GNU General Public License
+#  along with DotCadence.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+colourful: true
+
+perms:
+  user_read: {foreground: '#527de6'}
+  user_write: {foreground: '#6390e6'}
+  user_execute_file: {foreground: '#85b1e6', is_underline: true}
+  user_execute_other: {foreground: '#85b1e6'}
+  group_read: {foreground: '#ff7cff'}
+  group_write: {foreground: '#ff90ff'}
+  group_execute: {foreground: '#ffa4ff'}
+  other_read: {foreground: '#f55468'}
+  other_write: {foreground: '#f56c89'}
+  other_execute: {foreground: '#f58fa8'}
+  attribute: {foreground: '#8c9dff'}
+
+filekinds:
+  normal: {foreground: default}
+  directory: {foreground: '#68a4f8', is_bold: true}
+  mount_point: {foreground: '#68a4f8', is_bold: true, is_underline: true}
+  symlink: {foreground: '#ffc681', is_italic: true}
+  block_device: {foreground: '#ffc681', is_bold: true, is_italic: true}
+  char_device: {foreground: '#ffc681', is_bold: true, is_italic: true}
+  executable: {foreground: "#58c5fd", is_bold: true}
+
+file_type:
+  image: {foreground: "#9cddd9"}
+  video: {foreground: "#9cddd9"}
+  music: {foreground: "#a87347"} # yes, I am biased towards FLAC
+  lossless: {foreground: "#f5a96b"}
+  crypto: {foreground: "#f4b954"}
+  document: {foreground: "#7de3fe"}
+  compressed: {foreground: "#27d986"}
+  compiled: {foreground: "#f4b954"}
+  build: {foreground: "#dabc99", is_underline: false}
+  source: {foreground: "#dabc99"}
+  temp: {foreground: gray}
+

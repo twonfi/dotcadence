@@ -1,13 +1,22 @@
+# Core DotCadence shell options.
+#
+#  Copyright (C) 2026 Cadence (twonum.org)
+#  DotCadence is distributed WITHOUT ANY WARRANTY.
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
 setopt HIST_IGNORE_SPACE
 
-#alias cadefetch="krabby name charcadet --no-title --padding-left 2 | fastfetch --logo-type file --logo -"
-function cadefetch {
-     fastfetch --logo-type file --logo $($DOTCADENCE/cadefetch_pokemon_path)
-}
+# whatever *fetch is being used
+export CADEFETCH=fastfetch
+alias cadefetch=$CADEFETCH
 cadefetch
 echo # small Pokémon sprites need this
 
-alias l="ls -lA"
+alias eza="eza --icons --hyperlink --group --group-directories-first"
+alias ls="eza"
+alias tree="eza --tree"
+alias l="ls -l"
 alias cf="cadefetch"
 alias gotodc="cd $DOTCADENCE"
 alias stow="stow -t $HOME"
@@ -18,6 +27,12 @@ alias mpc="mpc --host $XDG_RUNTIME_DIR/mpd/socket"
 alias plasma="dbus-run-session startplasma-wayland"
 alias shl="start-hyprland"
 alias kssh="kitten ssh"
+alias pokemon="echo Pokémon"
+alias POKEMON="echo POKÉMON"
+
+# Pokémon references are mandatory in DotCadence.
+alias agias="koraidon"
+alias koraidon="(paplay $DOTCADENCE/resource/koraidon.wav >/dev/null 2>&1 &)"
 
 setopt histignorealldups sharehistory
 
@@ -33,7 +48,6 @@ zstyle ':completion:*' completer _expand _complete _correct _approximate
 zstyle ':completion:*' format 'Completing %d'
 zstyle ':completion:*' group-name ''
 zstyle ':completion:*' menu select=2
-eval "$(dircolors -b)"
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*' list-colors ''
 zstyle ':completion:*' list-prompt %SAt %p: Hit TAB for more, or the character to insert%s
@@ -42,7 +56,6 @@ zstyle ':completion:*' menu select=long
 zstyle ':completion:*' select-prompt %SScrolling active: current selection at %p%s
 zstyle ':completion:*' use-compctl false
 zstyle ':completion:*' verbose true
-
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
 zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
 
@@ -106,10 +119,10 @@ bindkey -e
 bindkey "^[[1;5C" forward-word
 bindkey "^[[1;5D" backward-word
 bindkey -s '^[l' ' ls\n'
-bindkey -s '^[f' 'cadefetch\n'
 bindkey -s '^[e' 'nvim '
 bindkey -s '^[E' 'sudoedit '
 bindkey -s '^[s' 'sudo '
+bindkey -s '^[f' "$CADEFETCH\n"
 
 # Activate the user venv
 alias dcvenv="source $HOME/.cadence_venv/bin/activate"

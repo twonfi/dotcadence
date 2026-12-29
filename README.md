@@ -6,7 +6,7 @@
 
 This is a set of dotfiles and configs for Debian, KDE Plasma, Hyprland (minimal), Zsh, MPD, etc.
 
-It's by Cadence, so expect references to Pokémon, Rift of the NecroDancer, and pixel art.
+It's by Cadence, so expect references to Pokémon, Rift of the NecroDancer, Cadence of Hyrule, and pixel art.
 
 The directory structure is mostly flat, symlinked to `$DOTCADENCE/stow` for GNU Stow usage.
 
@@ -41,6 +41,10 @@ My wallpaper selection changes frequently, but here are some of the best ones:
   * [Ensnared](https://ko-fi.com/s/a10ac851e5) by Guwel.art (Ko-fi, free as in price)
 * A lot of the [Pepper&Carrot wallpapers](https://www.peppercarrot.com/en/wallpapers/index.html) by David Revoy (direct download, free as in freedom with no-AI clause)
 
+## Specific modules
+### rmpc
+The rmpc config is designed to work with my own modifications (hosted on [github/twonfi/rmpc](https://github.com/twonfi/rmpc)). They will work with upstream rmpc, but some details may be missing.
+
 ## What is CadenceNet? What's with the Pokémon references?
 It's my personal network and infrastructure, hosted on cadencenet.com.
 
@@ -50,15 +54,40 @@ CadenceNet hostnames are named after Pokémon (filtered to `^[A-Za-z0-9]+$`, low
 - Maps to IP addresses I can use the Pokédex to look up
   - Yes, there is `a.twonum-servers.net` which hosts the CadenceNet DNS (and itself), but in case that fails (and I no longer have `internal.twonum-servers.net`), the Pokédex is everywhere.
   - Just take the number (like `#0937`), divide it by 10 (`9.37`), then prepend `"10.100."`, so `10.100.9.37`.
-- Fastfetch logos
+- fastfetch logos
 - Creates relations with evolutions/forms (VM on armarouge: charcadet)
 - I don't know anyone else that names computers after Pokémon, so probably less conflicts
 
 ## cadefetch Pokémon implementation details
 The files are generated using a program called krabby, which has a lot of Pokémon sprites that can be displayed in the terminal.
 
-krabby is not a dependency of DotCadence, as the files are stored in the `Pokémon/` directory.
+krabby is not a dependency of DotCadence, as the files are stored in the `Pokémon/` directory. However, krabby can be used to auto-display missing sprites.
+
+Also, the Debian (trixie) version of fastfetch cannot be used as it is too old to support the Pokémon feature. Either wait for forky to come out, use forky, or [build fastfetch yourself](https://github.com/fastfetch-cli/fastfetch/wiki/Building)
 
 ## License
+```
+```
+```
+Copyright (C) 2026 Cadence (twonum.org)
+
+This file is part of DotCadence.
+
+DotCadence is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+DotCadence is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with DotCadence.  If not, see <https://www.gnu.org/licenses/>.
+
+SPDX-License-Identifier: GPL-3.0-or-later
+```
+
 See the `COPYING` file for licensing. There are also supplementary files to the main file (`COPYING.*`). These do not apply to original DotCadence files themselves, but only external resources as mentioned.
 

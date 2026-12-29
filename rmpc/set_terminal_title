@@ -1,12 +1,52 @@
-#!/usr/bin/env sh
+#!/bin/bash
+
+# Set the rmpc terminal title when switching songs.
+#
+#  Copyright (C) 2026 Cadence (twonum.org)
+#
+#  This file is part of DotCadence.
+#
+#  DotCadence is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU General Public License as published by
+#  the Free Software Foundation, either version 3 of the License, or
+#  (at your option) any later version.
+#
+#  DotCadence is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU General Public License for more details.
+#
+#  You should have received a copy of the GNU General Public License
+#  along with DotCadence.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+if [[ -n "$ENGLISH_ARTIST" ]]; then
+    artist=$ENGLISH_ARTIST
+else
+    artist=$ARTIST
+fi
+
+if [[ -n "$ENGLISH_TITLE" ]]; then
+    track=$ENGLISH_TITLE
+else
+    track=$TITLE
+fi
 
 # these are em dashes, not hyphens!
-title="${TITLE:-$FILE}"
-if [ -n "$ARTIST" ]; then
-    title="$title — $ARTIST"
+title="${track:-$FILE}"
+if [[ -n "$artist" ]]; then
+    title="$title — $artist"
 fi
-if [ -n "$ALBUM" ] && [ "$ALBUM" != "$TITLE" ]; then
-    title="$title — $ALBUM"
+
+# auto-set album if not detected as a single
+if [[ -n "$ALBUM" ]] && [[ "$ALBUM" != "$track" ]] && [[ "$ALBUM" != "$TITLE" ]]; then
+    if [[ "$ALBUM" == 'Nintendo Switch'* ]]; then
+        # the Pokémon tracks overflow the title bar
+        title="$title — Nintendo Switch…"
+    else
+        title="$title — $ALBUM"
+    fi
 fi
 
 printf '\033]0;%s\007' "$title" >/dev/tty

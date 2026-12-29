@@ -2,6 +2,8 @@ aerc
 btop
 cava
 fastfetch
+fonts-adobe-sourcesans3
+fonts-cascadia-code
 kitty
 mpd
 mpdris2

@@ -2,9 +2,9 @@
 #![enable(unwrap_newtypes)]
 #![enable(unwrap_variant_newtypes)]
 (
-    address: "/run/user/1000/mpd/socket",
+    address: "$XDG_RUNTIME_DIR/mpd/socket",
     password: None,
-    theme: None,
+    theme: "cadence_theme",
     cache_dir: None,
     on_song_change: ["~/dotcadence/rmpc/set_terminal_title"],
     volume_step: 5,
@@ -124,7 +124,7 @@
     ),
     search: (
         case_sensitive: false,
-        ignore_diacritics: false,
+        ignore_diacritics: true, // thanks, Pokémon!
         search_button: false,
         mode: Contains,
         tags: [
@@ -135,6 +135,9 @@
             (value: "title",       label: "Title"),
             (value: "filename",    label: "Filename"),
             (value: "genre",       label: "Genre"),
+            (value: "arranger", label: "Arranger"),
+            (value: "english_artist", label: "English Artist"),
+            (value: "english_title", label: "English Title"),
         ],
     ),
     artists: (
@@ -156,6 +159,8 @@
                                 (
                                     size: "100%",
                                     borders: "LEFT | RIGHT | TOP",
+                                    border_title: [(kind: Text(" Album "))],
+                                    border_title_alignment: Right,
                                     border_symbols: Rounded,
                                     pane: Pane(AlbumArt)
                                 ),
@@ -169,7 +174,7 @@
                                 ),
                             ],
                         ),
-                    ), 
+                    ),
                     (
                         size: "65%",
                         pane: Split(

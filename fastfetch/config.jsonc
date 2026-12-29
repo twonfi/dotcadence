@@ -1,56 +1,58 @@
 {
-  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-  "display": {
-    "separator": " ┆ ",
-    "color": {
-        "keys": "38;2;202;114;192",
-        "separator": "38;2;205;193;230"
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "display": {
+        "separator": " ┆ ",
+        "color": {
+            "keys": "38;2;202;114;192",
+            "separator": "38;2;205;193;230"
+        },
+        "key": {
+            "type": "string",
+            "paddingLeft": 4
+        }
     },
-    "key": {
-      "type": "string",
-      "paddingLeft": 4
-    }
-  },
-  "modules": [
-    {
-        "type": "title",
-        // Poké Ball
-        "format": "{#38;2;222;59;44}󰐝 {#38;2;202;114;192}{user-name}@{host-name}"
+    "logo": {
+        "type": "command-raw",
+        "source": "$DOTCADENCE/bin/pokemonhost"
     },
-    {
-        "type": "custom",
-        "format": "{#black}~-~-~-~-~-~-~-~-~-~"
-    },
-    {
-        "type": "custom",
-        "format": "  {#38;2;166;126;242}▶ {#38;2;164;197;244}SYSTEM"
-    },
-    {
-        "type": "os",
-        // Gear
-        "key": "",
-        "format": "{name} {version} {codename}"
-    },
-    {
-        "type": "kernel",
-        // Atom
-        "key": "󰝨",
-        "format": "{release}"
-    },
-    {
-        "type": "custom",
-        "format": "  {#38;2;166;126;242}▶ {#38;2;164;197;244}SOFTWARE"
-    },
-    {
-        "type": "shell",
-        // >_
-        "key": ""
-    },
-    {
-        "type": "de",
-        // Monitor
-        "key": ""
-    },
+    "modules": [
+        {
+            "type": "title",
+            // Poké Ball
+            "format": "{#38;2;222;59;44}󰐝 {#38;2;202;114;192}{user-name}@{host-name}"
+        },
+        {
+            "type": "custom",
+            "format": "{#blue}~-~-~-~-~-~-~-~-~-"
+        },
+
+        // |> SOFTWARE
+        {
+            "type": "custom",
+            "format": "  {#38;2;166;126;242}▶ {#38;2;164;197;244}SOFTWARE"
+        },
+        {
+            "type": "os",
+            // Gear
+            "key": "",
+            "format": "{name} {version-id}"
+        },
+        {
+            "type": "kernel",
+            // Atom
+            "key": "󰝨",
+            "format": "{release}"
+        },
+        {
+            "type": "shell",
+            // >_
+            "key": ""
+        },
+        {
+            "type": "de",
+            // Monitor
+            "key": ""
+        },
 //     {
 //         "type": "theme",
 //         // Monitor
@@ -71,61 +73,68 @@
 //         // Half-serif A
 //         "key": ""
 //     },
-    {
-        "type": "custom",
-        "format": "  {#38;2;166;126;242}▶ {#38;2;164;197;244}HARDWARE"
-    },
-    {
-        "type": "cpu",
-        // Microprocessor
-        "key": ""
-    },
-    {
-        "type": "memory",
-        // Chip (nf-fa-memory is a box drawing char?)
-        "key": "󰍛"
-    },
-    {
-        "type": "uptime",
-        // Stopwatch
-        "key": ""
-    },
-    {
-        "type": "custom",
-        "format": "  {#38;2;166;126;242}▶ {#38;2;164;197;244}MISC"
-    },
-    {
-        "type": "disk",
-        // Hard drive
-        "key": "",
-        "format": "{mountpoint} [{name}] {size-used} / {size-total} ({size-percentage})",
-        "hideFS": "nfs:nfs4:cifs"
-    },
-    { // CadenceNet (Linux only)
-        "type": "command",
-        // Networked computer
-        "key": "󰲝",
-        "text": "$DOTCADENCE/bin/cadenetstatus"
-    },
-    { // Music (Linux only)
-        "type": "command",
-        // Audio file
-        "key": "󰸪",
-        "text": "playerctl metadata --format '{{artist}} -- {{title}} ({{duration(position)}} / {{duration(mpris:length)}})'"
-    },
-    {
-        "type": "battery",
-        // Battery
-        "key": ""
-    },
-    {
-        "type": "poweradapter",
-        // Plug
-        "key": ""
-    },
-    "break",
-    {
-      "type": "colors"
-    }
-  ]
+
+        // |> HARDWARE
+        {
+            "type": "custom",
+            "format": "  {#38;2;166;126;242}▶ {#38;2;164;197;244}HARDWARE"
+        },
+        {
+            "type": "cpu",
+            // Microprocessor
+            "key": "",
+            "temp": true
+        },
+        {
+            "type": "memory",
+            // Chip (nf-fa-memory is a box drawing char?)
+            "key": "󰍛"
+        },
+        {
+            "type": "disk",
+            // Hard drive
+            "key": "",
+            "format": "{mountpoint} [{name}] {size-used} / {size-total} ({size-percentage})",
+            "hideFS": "nfs:nfs4:cifs"
+        },
+        {
+            "type": "gpu",
+            // Expansion card
+            "key": "󰢮"
+        },
+        {
+            "type": "battery",
+            // Battery
+            "key": ""
+        },
+
+        // |> MISC
+        {
+            "type": "custom",
+            "format": "  {#38;2;166;126;242}▶ {#38;2;164;197;244}MISC"
+        },
+        {
+            "type": "uptime",
+            // Stopwatch
+            "key": ""
+        },
+        { // CadenceNet (Linux only)
+            "type": "command",
+            // Networked computer
+            "key": "󰲝",
+            "text": "$DOTCADENCE/bin/cadenetstatus"
+        },
+        { // Music (Linux only)
+            "type": "command",
+            // Audio file
+            "key": "󰸪",
+            "text": "playerctl metadata --format '{{title}} — {{artist}} ({{duration(position)}} / {{duration(mpris:length)}})'"
+        },
+
+        "break",
+        {
+          "type": "colors",
+          "paddingLeft": 2
+        }
+    ]
 }

@@ -1,4 +1,4 @@
 DOTCADENCE="$HOME/dotcadence"
-PATH=$PATH:$HOME/.local/bin:$HOME/.cargo/bin:$DOTCADENCE/bin
+PATH=$DOTCADENCE/bin:$PATH:$HOME/.local/bin:$HOME/.cargo/bin:/usr/sbin:/sbin
 EDITOR="nvim"
 
