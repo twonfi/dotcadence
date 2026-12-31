@@ -4,7 +4,7 @@
 
 > Screenshot by Cadence, [wallpaper](https://www.peppercarrot.com/0_sources/0ther/wallpapers/hi-res/2021-12-15_Episode-36-The-temple-of-Ah_by-David-Revoy.jpg) © 2021 David Revoy, [CC BY 4.0 International](https://www.peppercarrot.com/en/about/index.html#license)
 
-This is a set of dotfiles and configs for Debian, KDE Plasma, Hyprland (minimal), Zsh, MPD, etc.
+This is a set of dotfiles and configs for Debian, Hyprland (minimal), Zsh, MPD, etc.
 
 It's by Cadence, so expect references to Pokémon, Rift of the NecroDancer, Cadence of Hyrule, and pixel art.
 
@@ -64,6 +64,41 @@ The files are generated using a program called krabby, which has a lot of Pokém
 krabby is not a dependency of DotCadence, as the files are stored in the `Pokémon/` directory. However, krabby can be used to auto-display missing sprites.
 
 Also, the Debian (trixie) version of fastfetch cannot be used as it is too old to support the Pokémon feature. Either wait for forky to come out, use forky, or [build fastfetch yourself](https://github.com/fastfetch-cli/fastfetch/wiki/Building)
+
+## FAQ
+### When is Neovim config being added to DotCadence?
+It's a mess bootstrapped by LazyVim. Because of that, I haven't figured out how to safely export it yet.
+
+### When is KDE Plasma config being added to DotCadence?
+While it's possible to use `konsave` to export the config, it might contain secrets and things that may have licensing issues, so I need to manually review the generated archive.
+
+### What font do you use?
+Source Sans 3, Departure Mono (used sparingly), and Cascadia Code.
+
+### Why is your terminal so small?
+So that it doesn't cover the wallpaper. Yes, Firefox covers most of the background, but when not using Firefox, I _do_ want most of my screen to be the wallpaper. I have a Hi-DPI screen ("Retina display", also referred to as a 125% screen),
+
+### How do I regain Control of the "Copilot" key, now that I'm stuck with the so-called Copilot+ PC, even though the manufacturer pre-installed Ubuntu on my system?
+Install `keyd`. (It's packaged in Debian.) Then, edit (`sudoedit`) `/etc/keyd/default.conf`:
+
+```ini
+[ids]
+*
+
+[main]
+# Copilot key
+leftshift+leftmeta+f23 = layer(control)
+```
+
+### What's with the Pokémon references?
+SssssSssSssHhHHHHhhHHhhHSshHH!!!!!!!
+
+<details><summary>Do you really want to know?</summary>
+1. Because I still like Pokémon.
+2. Science isn't about "why." It's about "why not." &mdash;Cave Johnson
+3. I was exposed to Pokémon sprite displayers like krabby.
+4. Wallpapers. No, I do not have a good photograph to use as a wallpaper.
+</details>
 
 ## License
 ```
