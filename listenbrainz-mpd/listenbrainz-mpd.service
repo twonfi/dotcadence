@@ -1,0 +1,15 @@
+[Unit]
+Description=ListenBrainz MPD submission client
+Documentation=https://codeberg.org/elomatreb/listenbrainz-mpd
+Documentation=man:listenbrainz-mpd(1)
+After=mpd.service
+
+[Service]
+Type=notify
+Restart=always
+RestartSec=5
+ExecStart=/usr/bin/env listenbrainz-mpd
+
+[Install]
+WantedBy=mpd.service
+
