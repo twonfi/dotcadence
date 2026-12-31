@@ -2,7 +2,7 @@
 
 ![](screenshot/plasma.png)
 
-> Screenshot by Cadence, [wallpaper](https://www.peppercarrot.com/0_sources/0ther/wallpapers/hi-res/2021-12-15_Episode-36-The-temple-of-Ah_by-David-Revoy.jpg) © 2021 David Revoy, [CC BY 4.0 International](https://www.peppercarrot.com/en/about/index.html#license)
+> Screenshot by Cadence, [wallpaper](https://github.com/ublue-os/bazzite/blob/main/press_kit/art/Bazzite_Giants.jpg) © ~2025 Poulpi, [CC BY 4.0 International](https://github.com/ublue-os/bazzite/blob/main/press_kit/art/Bazzite_Giants.copying) (yes, it was originally from Bazzite, but it's cool and all that stuff, so I chose it as my wallpaper)
 
 This is a set of dotfiles and configs for Debian, Hyprland (minimal), Zsh, MPD, etc.
 
@@ -45,7 +45,8 @@ My wallpaper selection changes frequently, but here are some of the best ones:
 ### rmpc
 The rmpc config is designed to work with my own modifications (hosted on [github/twonfi/rmpc](https://github.com/twonfi/rmpc)). They will work with upstream rmpc, but some details may be missing.
 
-## cadefetch Pokémon implementation details
+### fastfetch
+#### Pokémon sprites
 The files are generated using a program called krabby, which has a lot of Pokémon sprites that can be displayed in the terminal.
 
 krabby is not a dependency of DotCadence, as the files are stored in the `Pokémon/` directory. However, krabby can be used to auto-display missing sprites.
@@ -61,6 +62,15 @@ While it's possible to use `konsave` to export the config, it might contain secr
 
 ### What font do you use?
 Source Sans 3, Departure Mono (used sparingly), and Cascadia Code.
+
+### How do I load the shell environment?
+Use zsh, clone the DotCadence repository as `$HOME/dotcadence/`, then run `source $HOME/dotcadence/zshenv` then `source $HOME/dotcadence/zshrc`. Then, stow it as described as follows.
+
+### How do I stow this?
+With the DotCadence `zshrc` loaded, use GNU `stow` in `$DOTCADENCE/stow/`. The `zsh` package is the most important.
+
+### Why don't you put stowable files in `$DOTCADENCE`?
+To make the files visible when browsing the repository and because that's how I did this before DotCadence.
 
 ### Why is your terminal so small?
 So that it doesn't cover the wallpaper. Yes, Firefox covers most of the background, but when not using Firefox, I _do_ want most of my screen to be the wallpaper. I have a Hi-DPI screen ("Retina display", also referred to as a 125% screen),
@@ -101,8 +111,6 @@ SssssSssSssHhHHHHhhHHhhHSshHH!!!!!!!
 </details>
 
 ## License
-```
-```
 ```
 Copyright (C) 2026 Cadence (twonum.org)
 
