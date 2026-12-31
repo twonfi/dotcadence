@@ -119,6 +119,8 @@ bindkey -e
 bindkey "^[[1;5C" forward-word
 bindkey "^[[1;5D" backward-word
 bindkey -s '^[l' ' ls\n'
+bindkey -s '^[L' 'ls '
+bindkey -s '^[c' 'cd '
 bindkey -s '^[e' 'nvim '
 bindkey -s '^[E' 'sudoedit '
 bindkey -s '^[s' 'sudo '
