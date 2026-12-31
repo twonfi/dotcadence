@@ -45,19 +45,6 @@ My wallpaper selection changes frequently, but here are some of the best ones:
 ### rmpc
 The rmpc config is designed to work with my own modifications (hosted on [github/twonfi/rmpc](https://github.com/twonfi/rmpc)). They will work with upstream rmpc, but some details may be missing.
 
-## What is CadenceNet? What's with the Pokémon references?
-It's my personal network and infrastructure, hosted on cadencenet.com.
-
-CadenceNet hostnames are named after Pokémon (filtered to `^[A-Za-z0-9]+$`, lowercased, like `ceruledge.cadencenet.com`). The reasons are:
-
-- Fun
-- Maps to IP addresses I can use the Pokédex to look up
-  - Yes, there is `a.twonum-servers.net` which hosts the CadenceNet DNS (and itself), but in case that fails (and I no longer have `internal.twonum-servers.net`), the Pokédex is everywhere.
-  - Just take the number (like `#0937`), divide it by 10 (`9.37`), then prepend `"10.100."`, so `10.100.9.37`.
-- fastfetch logos
-- Creates relations with evolutions/forms (VM on armarouge: charcadet)
-- I don't know anyone else that names computers after Pokémon, so probably less conflicts
-
 ## cadefetch Pokémon implementation details
 The files are generated using a program called krabby, which has a lot of Pokémon sprites that can be displayed in the terminal.
 
@@ -90,7 +77,20 @@ Install `keyd`. (It's packaged in Debian.) Then, edit (`sudoedit`) `/etc/keyd/de
 leftshift+leftmeta+f23 = layer(control)
 ```
 
-### What's with the Pokémon references?
+### What is CadenceNet? What's with the Pokémon references?
+It's my personal network and infrastructure, hosted on cadencenet.com.
+
+CadenceNet hostnames are named after Pokémon (filtered to `^[A-Za-z0-9]+$`, lowercased, like `ceruledge.cadencenet.com`). The reasons are:
+
+- Fun
+- Maps to IP addresses I can use the Pokédex to look up
+  - Yes, there is `a.twonum-servers.net` which hosts the CadenceNet DNS (and itself), but in case that fails (and I no longer have `internal.twonum-servers.net`), the Pokédex is everywhere.
+  - Just take the number (like `#0937`), divide it by 10 (`9.37`), then prepend `"10.100."`, so `10.100.9.37`.
+- fastfetch logos
+- Creates relations with evolutions/forms (VM on armarouge: charcadet)
+- I don't know anyone else that names computers after Pokémon, so probably less conflicts
+
+### But really, what's with the Pokémon references?
 SssssSssSssHhHHHHhhHHhhHSshHH!!!!!!!
 
 <details><summary>Do you really want to know?</summary>
